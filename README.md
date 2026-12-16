@@ -85,3 +85,31 @@ These results are from a shared local environment, not a production capacity ben
 
 [Source code, methodology and full test results](https://github.com/maksim-web-dev/performance-testing)
 
+### [kub-helm — Zero-Downtime Deployment Demo](https://github.com/maksim-web-dev/kub-helm)
+
+A hands-on Kubernetes deployment experiment exploring service availability during rolling updates and failed releases. A Python FastAPI application runs as three replicas in a local k3s cluster, while k6 generates load and Grafana monitors traffic, errors and latency.
+
+**Stack:** Kubernetes (k3s), Docker, Traefik, Python, FastAPI, Prometheus, Grafana, k6, GitHub Actions and GitHub Container Registry (GHCR).
+
+**Learning focus:** RollingUpdate strategies, readiness probes, graceful shutdown with preStop hooks and SIGTERM handling, ingress traffic routing, rollback and monitoring deployment behavior under load.
+
+**Experimental results (local environment, target 1,000 RPS):**
+
+- **Rolling update:** traffic continued during pod replacement, with approximately 0.05% HTTP 5xx errors reported in the project documentation, below the configured 1% error threshold.
+- **Failed deployment:** readiness checks prevented the broken replica from receiving any traffic; the three healthy replicas continued serving requests, and the failed rollout was reverted.
+
+The rolling update demonstrates near-zero downtime under the tested conditions, not a guarantee of zero failed requests.
+
+**Grafana — rolling update under load**
+
+![Rolling update under a target of 1,000 RPS](docs/screenshots/kub-helm/rolling-update.png)
+
+<details>
+<summary>Failed deployment and rollback</summary>
+
+![Grafana monitoring during a failed deployment](docs/screenshots/kub-helm/failed-deployment.png)
+
+</details>
+
+[Source code, deployment methodology and test results](https://github.com/maksim-web-dev/kub-helm)
+
