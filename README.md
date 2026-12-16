@@ -54,3 +54,34 @@ An English-learning web application with a Java/Spring Boot REST API and a separ
 
 [Backend repository](https://github.com/maksim-web-dev/EnglishWayPlatform_SpringRest) · [Frontend repository](https://github.com/maksim-web-dev/EnglishWayPlatform_Angular)
 
+### [Performance Testing & Observability](https://github.com/maksim-web-dev/performance-testing)
+
+A performance engineering investigation using GoShop's Kotlin/Spring Boot pricing microservice, deployed as three replicas in a local Kubernetes cluster. The project combines k6 load and stress tests with a custom 34-panel Grafana dashboard to identify performance bottlenecks before optimization.
+
+**Stack:** Kotlin, Java 21, Spring Boot, PostgreSQL, HikariCP, Tomcat, Docker, Kubernetes (kind), Helm, Grafana k6, Prometheus, Micrometer and Grafana.
+
+**Learning focus:** Load testing with constant arrival rates, throughput and latency percentiles (p50/p95/p99), traffic distribution across Kubernetes pods, Prometheus Remote Write, JVM and garbage collection monitoring, database connection-pool contention and resource saturation.
+
+**Selected results (60-second local tests):**
+
+- **1,000 RPS** — all test criteria passed, 2.33 ms client p95, 0% HTTP failures and zero dropped iterations.
+- **4,305.94 RPS** — highest measured average throughput at a target of 5,000 RPS; the test failed because 13.84% of scheduled iterations were dropped.
+- **10,000 RPS target** — stress test exposed load-generator VU exhaustion and shared CPU pressure; actual average throughput was 3,958.95 RPS.
+
+These results are from a shared local environment, not a production capacity benchmark.
+
+**Grafana — HTTP throughput, per-pod traffic and latency (5,000 RPS target)**
+
+![Grafana HTTP monitoring at 5,000 target RPS](docs/screenshots/performance-testing/http-monitoring.png)
+
+<details>
+<summary>Stress test dashboards — 10,000 RPS target</summary>
+
+![Server latency, throughput and infrastructure CPU](docs/screenshots/performance-testing/stress-http-cpu.png)
+
+![Client vs server p95, virtual users, dropped iterations and HTTP error rate](docs/screenshots/performance-testing/stress-k6.png)
+
+</details>
+
+[Source code, methodology and full test results](https://github.com/maksim-web-dev/performance-testing)
+
